@@ -10,7 +10,7 @@ A competitive map shows how a market splits into types of players: who competes 
 
 The map is of a market, never of one company. When the user names a target, the scope is the target's industry and geography, and the target is one player among the rest.
 
-The universe and the core universe are Grasp tables, every per-player judgement is a research column on them, and `grasp_write_competitive_map_page` draws the page and returns a link to it. If `grasp_write_competitive_map_page` is not available, market research is not part of this organization's Grasp plan: say so instead of building a map another way.
+The universe and the core universe are Grasp tables, every per-player judgement is a research column on them, and `grasp_write_competitive_map_page` draws the page and returns a link to it. If `grasp_write_competitive_map_page` refuses because the market report allowance is used, tell the user what it says instead of building a map another way. A new market, or a new scope the user asks for, is a new report under a new slug: say so in one line before scoping it.
 
 When the table below says to read `skill:competitive-mapping/<part>`, call the `grasp_read_docs` tool with that as its `query` before doing anything else in the phase. Their rules bind as much as the ones here.
 
