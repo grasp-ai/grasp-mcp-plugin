@@ -12,6 +12,7 @@ Use two tools together for one specific company: `grasp_search_companies` to res
 
 - Named-company context before a list workflow: target, buyer, reference company, or sample company that defines what to search for.
 - One-company deep dives: business model, value chain, customers, competitive position, ownership, employees, financials, acquisition history, buyer capacity, or attractiveness.
+- Investment firms: funds, strategies, investment criteria, dry powder, and portfolio.
 - Ambiguous identity: company names/domains that may resolve to the wrong legal entity.
 - Missing-company diagnosis: checking whether a company exists in Grasp or why it may be absent from a table.
 
@@ -72,6 +73,14 @@ For "what has X acquired", acquisition cadence, typical deal sizes, or multiples
 - Deal records embed target identity, description, and key financials for in-context resolution. For deeper target detail when available — full financials, ownership, employees — call `grasp_get_company` with the deal's `target_company_id`.
 - Deals have no stable ids. Reference them by target and year.
 - Do not use transaction tables for one known buyer's history; they are semantic search by target type and do not guarantee complete recall for a single buyer.
+
+## Investment Firm Profiles
+
+For a private equity or other investment firm's funds, latest fund, strategies, investment criteria, AUM, dry powder, portfolio, or team, including its operating partners and advisers, call the `grasp_get_fund_profile` tool with the firm's company_id after resolving identity.
+
+- Request the section the question needs. The default summary has the headline figures, the investment criteria and strategies. Use `section: "strategy"` for the criteria and every strategy in full alone, `fund` with a fund's name for that fund's mandate and holdings, and `section` `funds`, `portfolio`, `transactions` or `people` for full lists, paged with `limit` and `offset`.
+- Dry powder is Grasp's estimate. Give the range and call it an estimate.
+- For the firm's complete deal history with deal sizes and multiples, use `grasp_get_buyer_deals`.
 
 ## Answering
 
