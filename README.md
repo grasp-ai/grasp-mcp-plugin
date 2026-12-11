@@ -27,6 +27,20 @@ language — backed by Grasp's company, financial, ownership, and contact data.
   LinkedIn, acquisition-history summary, similar companies).
 - **Buyer deal history** — pull the complete recorded deal history of a known
   buyer, including deal values and valuation multiples with derivation types.
+- **Valuation comps** — get a private company's public peer groups and
+  precedent transactions with their multiples, and the enterprise value ranges
+  they imply.
+- **Investment firms** — profile a private equity or other investment firm: its
+  funds, strategies, criteria, portfolio and team.
+- **Market sizing** — size a market as a sourced low / base / high range, built
+  from the companies in it and checked against published figures, on a page you
+  can share.
+- **Competitive maps** — split a market into types of players, place the key
+  players on two axes, and collect the trends and deals behind each type.
+- **Event rosters** — collect a conference or trade show's exhibitors, sponsors
+  and speakers into a table.
+- **Monitors** — watch companies or a table for events such as acquisitions,
+  leadership changes, funding rounds and new annual accounts.
 - **Contacts** — find person-level outreach contacts (CEO/owner/founder, corp
   dev, M&A) for selected companies or buyers.
 - **Table work** — filter, sort, query (SQL), describe, and export tables.
@@ -95,14 +109,47 @@ Pull the full Grasp profile for stripe.com and build a table of 15 similar compa
 
 - The `grasp` server exposes both **read** tools (lookup, list, query, describe,
   export) and **write** tools (create/update/import/compose tables, add research
-  columns). Write tools modify your Grasp workspace.
-- Requests carry only what you provide: company names, domains, filters, and the
-  rows you explicitly pass to an import tool.
-- The plugin does not read Claude chat history, memory, or uploaded files except
-  rows you explicitly import. CSV/Excel files are parsed by the client/agent
-  before calling the import tool.
+  columns, start monitors, save workflows, write report pages). Write tools
+  modify your Grasp workspace.
+- Requests carry what Claude passes to the Grasp tools for your request:
+  - company names, domains, organization numbers and filters;
+  - rows you explicitly pass to an import tool;
+  - research questions and other descriptions of what to find, such as what to
+    keep from an event roster or what a growth search should focus on;
+  - context about your deal or project, in free-text fields. A contact
+    column's `brief` holds the outreach goal, the decision wanted and known
+    context, such as a target's sector, geography and scale. A market sizing's
+    scope holds its purpose and, in `user_anchors`, figures you already hold,
+    such as a client's revenue or a market size from your own report;
+    corrections you give later carry their figure and source the same way;
+  - the wording Claude writes for market sizing and competitive map pages, and
+    a saved workflow's description and instructions;
+  - with each call, a short summary of your goal (`usage_rationale`), which
+    Grasp logs.
+- Grasp stores what these tools save, such as tables, research, report pages,
+  monitors and workflows, in your organization's Grasp workspace. Leave out
+  details you don't want stored in Grasp, or tell Claude to.
+- The plugin has no access of its own to your Claude chat history, memory or
+  files. A detail from your chat or an uploaded file reaches Grasp only when
+  Claude puts it in a tool call, as above. CSV/Excel files are parsed by the
+  client/agent before calling the import tool.
 - Data returned by Grasp is processed under the Grasp privacy policy:
   https://www.grasp-ai.com/privacy-policy
+
+## Usage and costs
+
+Some tools spend your organization's Grasp credits or allowances, as your plan
+sets them. Claude says so before it starts a monitor, a market sizing, a
+competitive map or a saved workflow's research, and asks before unlocking
+contact details:
+
+- Research columns, including those a market sizing, competitive map or saved
+  workflow adds, spend research credits per row researched.
+- Unlocking contact details spends unlock credits.
+- A monitor bills credits for every check until it is stopped.
+- Market sizings and competitive maps count toward the organization's market
+  report allowance; applying a saved workflow counts toward its monthly workflow
+  limit; rows returned by table queries count toward its annual row allowance.
 
 ## Contact data and privacy
 
@@ -117,8 +164,9 @@ LinkedIn profile.
   the basis of its own and its customers' legitimate interests in
   business-to-business research and business development (Article 6(1)(f)
   GDPR).
-- **Removal:** if you are listed and want to be removed, submit a request
-  through Apollo's Privacy Center:
+- **Removal:** if you are listed and want to be removed, email Grasp at
+  privacy@grasp-ai.com. Grasp suppresses your details and forwards the request
+  to Apollo. You can also ask Apollo directly through its Privacy Center:
   https://www.apollo.io/company/privacy-center
 
 ## Notes & limitations
@@ -132,8 +180,8 @@ LinkedIn profile.
 
 ## Questions or issues?
 
-Contact Grasp support at https://grasp-ai.com or open an issue in this
-repository.
+Contact Grasp support at https://www.grasp-ai.com/contact, email privacy
+questions to privacy@grasp-ai.com, or open an issue in this repository.
 
 ## License
 

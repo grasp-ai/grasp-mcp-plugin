@@ -34,7 +34,7 @@ Finish each stage before reviewing the next:
    - A saved `intent` is not a question. Set `config.query`, or each bulk question's `query`, to the agreed wording before running the step, and write categories with it for categorical research.
    - Wait for each job with the `grasp_check_job_status` tool before the next update, as a table takes one update at a time. Use the `grasp_cancel_job` tool only for a job the user no longer wants that has not started.
    - Standard company and buyer tables already hold an empty ownership column that live research populates. When the method needs it, use the `grasp_run_table_outputs` tool with `columns` (`ownership`, or `buyer_ownership` for buyers) and `applied_workflow_id` before using its results. If its saved step has an `initial_where`, pass that as `where`, or the run fills rows the method excluded.
-   - If the workflow usage limit is reached, tell the user and stop. Do not start the work another way.
+   - If the workflow usage limit is reached, tell the user what the error says and ask how they want to go on.
 
 3. **Inspect.** Check results before continuing, with the `grasp_get_table`, `grasp_get_table_rows`, `grasp_describe_table` or `grasp_query_table` tools. Pause and align if anything is unexpected; otherwise state the result in one line.
 

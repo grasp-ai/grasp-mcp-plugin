@@ -5,6 +5,98 @@ All notable changes to the Grasp plugin are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.15]
+
+### Changed
+
+- The `sizing-markets` and `competitive-mapping` skills read each phase's instructions from the files bundled with the skill, such as `scoping.md` and `output.md`, instead of loading them with `grasp_read_docs`.
+- Skills no longer restrict the model's other tools. `sizing-markets` and `sourcing-event-rosters` drop their lines against web search. When a market report allowance or the workflow usage limit is reached, `sizing-markets`, `competitive-mapping` and `workflows` pass the message on and ask the user how to go on.
+- README: the data-handling section lists the free-text context requests can carry, such as a contact column's `brief` and a market sizing's purpose and `user_anchors`. A new section lists which tools spend credits or allowances. People listed in contact data can ask Grasp for removal at privacy@grasp-ai.com. The feature list covers the tools added since 1.6.0.
+
+## [1.6.14]
+
+### Added
+
+- `grasp_get_fund_profile` profiles a private equity or other investment firm: its funds, strategies, investment criteria, portfolio and team. The `company-lookup` skill routes investment-firm questions to it.
+
+## [1.6.13]
+
+### Changed
+
+- Market sizings and competitive maps have their own page in Grasp and count toward a market report allowance. The `sizing-markets` and `competitive-mapping` skills tell the user when a tool refuses because the allowance is used.
+
+## [1.6.12]
+
+### Changed
+
+- The `competitive-mapping` skill researches yes-or-no player attributes as Yes, No or Not found.
+
+## [1.6.11]
+
+### Added
+
+- README: the data sources, legal basis and removal route for contact data.
+
+## [1.6.10]
+
+### Changed
+
+- The market sizing page reads every section by country or by the chosen split.
+
+## [1.6.9]
+
+### Added
+
+- MIT license and privacy policy link for the Claude plugin directory.
+
+## [1.6.8]
+
+### Changed
+
+- The market growth search puts numbers on more of the trends it finds.
+
+## [1.6.7]
+
+### Changed
+
+- The market sizing and competitive map pages are redesigned.
+
+## [1.6.6]
+
+### Added
+
+- `grasp_collect_event_roster` collects one edition's roster of a conference, trade show or other event into a company table, with the new `sourcing-event-rosters` skill.
+
+## [1.6.5]
+
+### Added
+
+- `grasp_get_valuation_comps` returns a private company's valuation comps: public peer groups, precedent transactions and the enterprise value ranges they imply.
+
+## [1.6.4]
+
+### Added
+
+- Competitive maps: the `competitive-mapping` skill and `grasp_write_competitive_map_page` split a market into archetypes of players, place the key players on two axes and collect each archetype's trends and deals, on a page in Grasp. `sizing-markets` can run a sizing and a map together.
+
+## [1.6.3]
+
+### Changed
+
+- Market sizing builds the top-down estimate piece by piece from the figures it reads, and the headline can blend it with the bottom-up.
+
+## [1.6.2]
+
+### Changed
+
+- Market sizing splits the market by any axis the user names, such as product, customer segment or channel.
+
+## [1.6.1]
+
+### Added
+
+- Market sizing: the `sizing-markets` skill and its tools size a market as a sourced low / base / high range, from the companies in it and published figures, on a page in Grasp.
+
 ## [1.6.0]
 
 ### Added

@@ -36,4 +36,4 @@ A player found later to straddle two cells is placed by the adjacent-cell rule, 
 
 ## Starting the page
 
-Once the user confirms, call `grasp_write_competitive_map_page` before any search, with a new slug named for the map and the `header` alone: the title, the summary sentence, the currency, and "Set from the counts" as the floor until phase 1 sets it. If a call refuses at the limit, tell the user what the refusal says and stop: build no tables for the map.
+Once the user confirms, call `grasp_write_competitive_map_page` before any search, with a new slug named for the map and the `header` alone: the title, the summary sentence, the currency, and "Set from the counts" as the floor until phase 1 sets it. If a call refuses at the limit, tell the user what the refusal says and ask how they want to go on before building any tables for the map.

@@ -10,7 +10,7 @@ Every step below is part of the method, so none is skipped to save time; the sec
 4. Derive the set from the finished columns, add `Archetype` and `Archetype consistent`, and look at every Other and inconsistent row.
 5. Draft the axis pairs, then tell the user the set, how it compares with the industry's own names for its player types, and the pair with the runner-up, without stopping.
 6. Add `Suggested archetype` on the universe table for the long tail and count it.
-7. Read `skill:competitive-mapping/output` before choosing a key player or sending anything more to the page.
+7. Read `output.md` before choosing a key player or sending anything more to the page.
 
 ## Phase 2: the core universe table
 
